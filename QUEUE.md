@@ -17,7 +17,7 @@ Spec paths are under `specs/`. "User decisions" names the binding block inside t
 _(no production PR running)_
 
 **2026-11-29 — owner authorized two new options.** Both are spec-first, read-only investigators running, no code yet:
-- `specs/stealth-browser-driver.md` — replace Playwright with the owner's GitHub stealth-browser agents + Camoufox + Patchwright.
+- `specs/stealth-browser-driver.md` — **written 2026-11-29 by a read-only investigator, awaiting the owner's 5 answers**. Owner repos confirmed: `FiredMosquito831/secret-agent-browser-mcps` is an MCP broker/cloakbrowser plugin surface with five engines (not an importable Node driver); Camoufox exposes a Playwright-compatible context; Patchwright is a Chromium-only import-level drop-in. Recommendation: driver seam, Playwright default, stealth engines opt-in, frozen safety files byte-identical.
 - `specs/cookie-replay-backend.md` — **written 2026-11-29 by a read-only investigator, awaiting the owner's 7 answers**. Reference found and verified in source: `FiredMosquito831/reddit-api-automation-mcp` (`docs/browser-mode.md`, `src/backends/replay.js`, `src/replay/{transport,mappings}.js`). No LinkedIn endpoint was invented; no live call was made.
 
 _(no production PR running)_
