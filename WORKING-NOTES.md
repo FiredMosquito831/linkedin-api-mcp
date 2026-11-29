@@ -66,7 +66,8 @@ The orchestrator's manual: how the user works, what they verify and reject, repo
 
 ## I.5 What they reject
 - Invented limits; claiming it works without running it; filler docs; docs in the wrong place; a UI never driven in a browser; per-name fixes; speculative features; changes to retry/fallback/challenge-detection/approval behaviour that were not the PR's stated purpose; a long page as a fix; being told to change their settings.
-- **CAPTCHA/access bypass**: refused outright, even when requested. No solving, no stealth, no rate-limit evasion, no header or proxy games, no bulk outreach. The project's premise is "without abuse" (`reports/LinkedIn CLI automation without abuse.md`).
+- **CAPTCHA/access bypass**: refused unless the owner explicitly lifts the stop. No solving, no challenge-frame interaction, no retry loop against a 403, no rate-limit evasion, no bulk outreach.
+- **2026-11-29 correction — stealth is AUTHORIZED.** The owner explicitly overturned the blanket "no stealth" line: their own stealth-browser-automation agents from GitHub, Camoufox and Patchwright are wanted for this project's browser driver. Do not re-refuse or re-argue that tooling. The design is spec-first in `specs/stealth-browser-driver.md`. The same day they also authorized exploring a **cookie/session replay backend** for their own session as an option instead of developer apps, spec in `specs/cookie-replay-backend.md`. Both are for the owner's own account and session only.
 
 ## I.6 Communication style
 - Lead with the answer, then the evidence; show real command output rather than describing it.
@@ -84,7 +85,8 @@ The orchestrator's manual: how the user works, what they verify and reject, repo
 - 2026-10-23 — read-adapter repair: family by family, search family first; probe budget 12 + 3 contingency, then 8, then 4.
 - 2026-10-23 — **"merge always merge on green PR."**
 - 2026-10-23 — GitHub releases approved for v0.3.3 and v0.3.4.
-- 2026-10-23 — on the Sales 403: "retry and or bypass" — **bypass refused**; one spaced read-only re-check permitted after the current arc.
+- 2026-10-23 — on the Sales 403: "retry and or bypass" — **bypass refused**; one spaced read-only re-check permitted after the current arc. (Superseded only for stealth tooling on 2026-11-29; the 403 stop itself was not lifted.)
+- 2026-11-29 — **Stealth browser tooling and a cookie/session replay backend are explicitly authorized** for the owner's own account. Earlier refusals were wrong and are withdrawn; specs are being written before any code change.
 
 ---
 
@@ -391,6 +393,7 @@ READ-ONLY: no git writes, no edits outside its scratch and the spec; **no live c
 - **Held (own explicit go each):** live write verification (21 operations, one at a time, exact target and payload; `reactions.add`/`reactions.remove` first); OAuth login against a real developer app; row parsing on a non-empty account; `npm deprecate linkedin-api-mcp@0.0.0-stage`; plugin listing icon; the single spaced Sales 403 re-check.
 - **Awaiting the user's decision:** none right now.
 - **Deferred until the user says go:** none.
-- **Dropped — do not rebuild:** CAPTCHA bypass, stealth, rate-limit evasion, bulk outreach, generic internal-API passthrough. Refused 2026-10-23.
+- **Dropped — do not rebuild:** CAPTCHA solving, challenge-frame interaction, rate-limit evasion, bulk outreach, generic internal-API passthrough. Refused 2026-10-23.
+- **Authorized 2026-11-29, spec-first, not yet built:** the owner's Camoufox/Patchwright stealth driver (`specs/stealth-browser-driver.md`) and an allowlisted cookie/session replay backend for their own session (`specs/cookie-replay-backend.md`). Do not treat these as refused work.
 - **Known unqueued findings (re-verify before citing):** `docs/packaging-recommendations.md` still says "not published" and shows the 0.2.0 JSON (queued as item 3); seven old `agent-*` worktrees and `impl-search-adapters` remain.
 - **The user's own to-dos:** decide on the marketplace listing icon; keep the npm trusted publisher configured.

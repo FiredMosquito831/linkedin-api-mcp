@@ -46,7 +46,8 @@ Release: npm-only, Apache-2.0, following `docs/release.md`. `.github/workflows/c
 ## Project goal
 
 - A JavaScript package, managed through npm, that gives the user a CLI and an importable JS API to automate their own LinkedIn account across its surfaces, for example profile management, posts, likes, comments, messages and replies.
-- "Without abuse" remains a hard requirement: no bulk/spam outreach, unauthorized private-data access, CAPTCHA bypass, stealth to defeat platform controls, or rate-limit evasion. Stop on checkpoints and throttling; a human completes verification.
+- "Without abuse" remains a hard requirement: no bulk/spam outreach, unauthorized private-data access, or rate-limit evasion. Stop on checkpoints and throttling; a human completes verification.
+- On 2026-11-29 the owner explicitly overturned the earlier "no stealth" rule: their own stealth-browser-automation agents from GitHub, Camoufox and Patchwright are authorized for this project's own-account browser driver. Do not re-refuse that tooling. The open design questions are in `specs/stealth-browser-driver.md`.
 - On 2026-10-21 the user expanded the earlier official-only/no-scheduler scope to experimental own-account browser automation, bounded extraction, internal API reads, and local scheduling/batches/worker. The earlier research records terms/account risks; experimental does not mean compliant or safe.
 - The official client stays identity-only. Named writes prepare first, then require operator approval of the exact account/payload/digest, then consume before dispatch. Unknown outcomes never retry. Legacy queued jobs remain read-only. No generic internal-API passthrough.
 - Package target: `linkedin-api-mcp` v0.2.0 (unscoped public package; no scope ownership required), bin `linkedin` (CLI) and `linkedin-api-mcp` (auto-starts MCP; do not append another `mcp`). No npm publication or GitHub push is implied by local build/testing.

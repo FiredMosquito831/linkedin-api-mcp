@@ -16,6 +16,12 @@ Spec paths are under `specs/`. "User decisions" names the binding block inside t
 
 _(no production PR running)_
 
+**2026-11-29 — owner authorized two new options.** Both are spec-first, read-only investigators running, no code yet:
+- `specs/stealth-browser-driver.md` — replace Playwright with the owner's GitHub stealth-browser agents + Camoufox + Patchwright.
+- `specs/cookie-replay-backend.md` — opt-in replay backend using the owner's own browser session for allowlisted HTTP requests, instead of developer-app OAuth.
+
+_(no production PR running)_
+
 ---
 
 ## QUEUED (in order)
