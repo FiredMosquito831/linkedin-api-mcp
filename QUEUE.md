@@ -18,7 +18,7 @@ _(no production PR running)_
 
 **2026-11-29 — owner authorized two new options.** Both are spec-first, read-only investigators running, no code yet:
 - `specs/stealth-browser-driver.md` — replace Playwright with the owner's GitHub stealth-browser agents + Camoufox + Patchwright.
-- `specs/cookie-replay-backend.md` — opt-in replay backend using the owner's own browser session for allowlisted HTTP requests, instead of developer-app OAuth.
+- `specs/cookie-replay-backend.md` — **written 2026-11-29 by a read-only investigator, awaiting the owner's 7 answers**. Reference found and verified in source: `FiredMosquito831/reddit-api-automation-mcp` (`docs/browser-mode.md`, `src/backends/replay.js`, `src/replay/{transport,mappings}.js`). No LinkedIn endpoint was invented; no live call was made.
 
 _(no production PR running)_
 
